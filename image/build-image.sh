@@ -1,9 +1,10 @@
 #!/bin/bash
-# Provision an Ubuntu 22.04 VM for the display-lab: GNOME on Wayland with
+# Provision an Ubuntu 24.04 VM for the display-lab: GNOME on Wayland with
 # autologin, spice-vdagent, sbx, and a `learner` user in the kvm group.
 #
 # How to use it (Instruqt image builder):
-#   1. Building blocks -> Images -> Create image. Base image: System > ubuntu:22.04
+#   1. Building blocks -> Images -> Create image. Base image: System > ubuntu:24.04
+#      (22.04 does not work: Docker's apt repo has no docker-sbx package for jammy)
 #      (the managed image already carries the Instruqt agent). Machine: Large (8 vCPU,
 #      16 GB) is comfortable for a desktop install. Disk: 40 GB or more; the size is
 #      baked into the image and the root filesystem never grows in the lab.
@@ -27,7 +28,17 @@ LEARNER=learner
 
 log() { printf '\n==> %s\n' "$*"; }
 
-# --- 0. Preflight: sbx runs microVMs, so the VM needs nested virtualization ---
+# --- 0. Preflight -----------------------------------------------------------
+# Docker's apt repo publishes docker-sbx for Ubuntu 24.04 (noble) but not 22.04
+# (jammy), so fail now rather than after the long GNOME install.
+. /etc/os-release
+if [ "${VERSION_ID:-}" != "24.04" ]; then
+  echo "ERROR: this VM is ${PRETTY_NAME:-unknown}; docker-sbx needs Ubuntu 24.04." >&2
+  echo "       Start a new build session on the ubuntu:24.04 base image." >&2
+  exit 1
+fi
+
+# sbx runs microVMs, so the VM needs nested virtualization.
 log "Checking for /dev/kvm"
 if [ -e /dev/kvm ]; then
   echo "/dev/kvm present"
@@ -106,10 +117,10 @@ dconf update
 log "Enabling graphical boot"
 systemctl set-default graphical.target
 systemctl enable gdm3
-# The unit name can vary; spice-vdagent is socket/udev activated on some releases.
-systemctl enable spice-vdagentd.service 2>/dev/null \
-  || systemctl enable spice-vdagentd.socket 2>/dev/null \
-  || echo "note: could not enable spice-vdagentd; check 'systemctl list-unit-files | grep spice'"
+# spice-vdagentd (service and socket) has no [Install] section, so there is
+# nothing to enable: it starts on demand when the VM's SPICE channel appears
+# (udev rule from the package), and the per-user spice-vdagent is launched by
+# the desktop session's autostart entry.
 
 # --- 7. Clean up so the saved image is smaller ------------------------------
 log "Cleaning up"
