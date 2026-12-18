@@ -5,7 +5,7 @@ resource "network" "main" {
 resource "vm" "workstation" {
   image {
     # Published image, as <team-slug>/<image-name>:<tag>. Replace the team slug.
-    name = "docker-se/sbx-desktop:v1"
+    name = "docker-se/sbx-desktop:v2"
   }
 
   resources {
