@@ -14,7 +14,6 @@ resource "vm" "workstation" {
   }
 
   network {
-    target = resource.network.main
     id     = resource.network.main.meta.id
   }
 
