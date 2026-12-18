@@ -1,18 +1,23 @@
 resource "layout" "main" {
   column {
-    width = "35"
-    instructions {}
-  }
-  column {
-    width = "65"
+    width = "72"
+
+    tab "terminal" {
+      target = resource.terminal.term
+      title  = "Terminal"
+    }
 
     tab "desktop" {
-      title  = "VS Code Desktop"
       target = resource.virtual_desktop.desktop
+      title  = "VS Code Desktop"
     }
-    tab "terminal" {
-      title  = "Terminal"
-      target = resource.terminal.term
+  }
+
+  column {
+    width = "28"
+
+    instructions {
+      title = "Instructions"
     }
   }
 }

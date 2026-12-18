@@ -9,12 +9,13 @@ resource "vm" "workstation" {
   }
 
   resources {
-    cpu    = 4
+    cpu    = 8
     memory = 8192
   }
 
   network {
     target = resource.network.main
+    id     = resource.network.main.meta.id
   }
 
   # The image already has GNOME, autologin, sbx and the `learner` user (see

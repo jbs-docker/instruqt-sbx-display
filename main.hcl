@@ -31,4 +31,6 @@ resource "lab" "main" {
       }
     }
   }
+
+  icon = "assets/icon-104vyw0.jpg"
 }
