@@ -84,6 +84,27 @@ install -d -o "$LEARNER" -g "$LEARNER" "/home/${LEARNER}/.config"
 touch "/home/${LEARNER}/.config/gnome-initial-setup-done"
 chown "$LEARNER:$LEARNER" "/home/${LEARNER}/.config/gnome-initial-setup-done"
 
+# Shells that start outside the GNOME session (Instruqt's Terminal tab runs under
+# the Instruqt agent) have no display variables, and `sbx run --display` then fails
+# with "failed to run sandbox container". Import them from the user manager, where
+# GNOME publishes them. Does nothing when no desktop session is running yet, and is
+# skipped in GNOME Terminal, which already has WAYLAND_DISPLAY set.
+BASHRC="/home/${LEARNER}/.bashrc"
+if ! grep -q 'display-lab: session environment' "$BASHRC" 2>/dev/null; then
+  cat >> "$BASHRC" <<'EOF'
+
+# display-lab: session environment for shells outside the GNOME session
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ -d "/run/user/$(id -u)" ]; then
+  export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+  eval "$(systemctl --user show-environment 2>/dev/null \
+    | grep -E '^(DISPLAY|WAYLAND_DISPLAY|XAUTHORITY|XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE|XDG_SESSION_DESKTOP|DBUS_SESSION_BUS_ADDRESS)=' \
+    | sed 's/^/export /')"
+  export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=${XDG_RUNTIME_DIR}/bus}"
+fi
+EOF
+  chown "$LEARNER:$LEARNER" "$BASHRC"
+fi
+
 # --- 4. GDM: Wayland + autologin --------------------------------------------
 log "Configuring GDM autologin"
 cat > /etc/gdm3/custom.conf <<EOF
@@ -124,6 +145,10 @@ systemctl enable gdm3
 
 # --- 7. Clean up so the saved image is smaller ------------------------------
 log "Cleaning up"
+# /etc/resolv.conf must not keep the build session's DNS settings (a static
+# "nameserver 10.96.0.1 / search build.internal" breaks name resolution in the
+# lab). Point it at systemd-resolved's stub so each VM uses its own DNS.
+ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
