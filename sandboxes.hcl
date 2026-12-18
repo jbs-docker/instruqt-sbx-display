@@ -9,8 +9,8 @@ resource "vm" "workstation" {
   }
 
   resources {
-    cpu    = 8
-    memory = 8192
+    cpu    = 16
+    memory = 16384
   }
 
   network {
