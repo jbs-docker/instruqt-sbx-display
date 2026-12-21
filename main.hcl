@@ -1,6 +1,6 @@
 resource "lab" "main" {
-  title       = "Docker Sandboxes: Let AI Agents Work Safely, from Terminal to Desktop"
-  description = "An SE-led talk track: run an AI coding agent and VS Code inside Docker Sandboxes, keep the familiar workflow, and see where the display option leads."
+  title       = "Docker Sandboxes --display"
+  description = "Run an application (VS Code) inside Docker Sandboxes. Keep the familiar workflow and gain sandbox trust with the display option."
   layout      = resource.layout.main
 
   # Default is 15 min. 2h covers the first-start wait (~10 min) plus the full talk track.
