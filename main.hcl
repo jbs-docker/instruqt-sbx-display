@@ -1,33 +1,37 @@
 resource "lab" "main" {
-  title       = "Run VS Code in a Docker Sandbox with --display"
-  description = "Launch VS Code inside a Docker Sandbox microVM with sbx --display and see it on the desktop, isolated from the host."
+  title       = "Docker Sandboxes: Let AI Agents Work Safely, from Terminal to Desktop"
+  description = "An SE-led talk track: run an AI coding agent and VS Code inside Docker Sandboxes, keep the familiar workflow, and see where the display option leads."
   layout      = resource.layout.main
 
-  # Default is 15 min; also check the idle settings in the lab reference.
+  # Default is 15 min. 2h covers the first-start wait (~10 min) plus the full talk track.
+  # Also check the idle settings in the lab reference.
   settings {
     timelimit {
-      duration = "1h"
+      duration = "2h"
     }
   }
 
   content {
-    chapter "launch" {
-      title = "Launch VS Code in a sandbox"
+    chapter "talk_track" {
+      title = "Docker Sandboxes talk track"
 
-      page "why" {
-        reference = resource.page.why
+      page "intro" {
+        reference = resource.page.intro
       }
-      page "enable" {
-        reference = resource.page.enable
+      page "prepare" {
+        reference = resource.page.prepare
       }
-      page "launch" {
-        reference = resource.page.launch
+      page "claude_workflow" {
+        reference = resource.page.claude_workflow
       }
-      page "explore" {
-        reference = resource.page.explore
+      page "vscode" {
+        reference = resource.page.vscode
       }
-      page "finish" {
-        reference = resource.page.finish
+      page "beyond" {
+        reference = resource.page.beyond
+      }
+      page "wrapup" {
+        reference = resource.page.wrapup
       }
     }
   }

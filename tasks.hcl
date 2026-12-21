@@ -14,6 +14,22 @@ resource "task" "flags_enabled" {
   }
 }
 
+resource "task" "claude_sandbox" {
+  description = "Run the Claude agent in a sandbox"
+
+  config {
+    target = resource.vm.workstation
+  }
+
+  condition "agent_work" {
+    description = "The claude-demo sandbox exists and the agent wrote a script"
+    check {
+      script          = "scripts/check_claude.sh"
+      failure_message = "Run `sbx run claude --name claude-demo .` in ~/sales-demo, then ask the agent to write report.py."
+    }
+  }
+}
+
 resource "task" "vscode_running" {
   description = "Launch VS Code in a sandbox"
 
@@ -25,7 +41,7 @@ resource "task" "vscode_running" {
     description = "The vscode-demo sandbox is running VS Code"
     check {
       script          = "scripts/check_vscode.sh"
-      failure_message = "Run the `sbx run shell --display ...` command from the Terminal tab and wait for VS Code to appear."
+      failure_message = "Run the `sbx run shell --display ...` command from ~/juice-shop in the Sandbox --display Terminal tab and wait for VS Code to appear."
     }
   }
 }
@@ -37,11 +53,11 @@ resource "task" "workspace_file" {
     target = resource.vm.workstation
   }
 
-  condition "hello_file" {
-    description = "hello.txt exists in the workspace"
+  condition "notes_file" {
+    description = "notes.txt exists in the shared juice-shop folder"
     check {
       script          = "scripts/check_workspace.sh"
-      failure_message = "Create hello.txt in the my-project folder from VS Code's terminal."
+      failure_message = "In VS Code, create notes.txt in the top-level juice-shop folder and save it."
     }
   }
 }

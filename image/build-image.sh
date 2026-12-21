@@ -60,7 +60,7 @@ apt-get install -y --no-install-recommends \
   xwayland xdg-utils dconf-cli \
   epiphany-browser adwaita-icon-theme fonts-cantarell fonts-dejavu-core \
   spice-vdagent \
-  sudo curl ca-certificates gnupg iproute2
+  sudo curl ca-certificates gnupg iproute2 git
 
 # --- 2. sbx -----------------------------------------------------------------
 # --display needs sbx v0.56.0 or later.

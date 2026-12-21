@@ -18,6 +18,18 @@ resource "vm" "workstation" {
   }
 
   # The image already has GNOME, autologin, sbx and the `learner` user (see
-  # image/build-image.sh), so no startup_script is needed unless you add
-  # per-session setup.
+  # image/build-image.sh). This script only adds the demo codebase that Part 2 opens
+  # in VS Code: OWASP Juice Shop (MIT licensed, deliberately insecure, ~56 MB).
+  # Idempotent, and a failed clone never blocks the lab.
+  startup_script = <<-EOF
+    #!/bin/bash
+    DEST=/home/learner/juice-shop
+    if [ ! -d "$DEST/.git" ]; then
+      command -v git >/dev/null || { apt-get update -qq && apt-get install -y -qq git; }
+      timeout 300 runuser -u learner -- git clone --depth 1 -q \
+        https://github.com/juice-shop/juice-shop.git "$DEST" \
+        || echo "juice-shop clone failed; clone it manually from the prep page"
+    fi
+    exit 0
+  EOF
 }
