@@ -32,7 +32,7 @@ If a name isn't found, run `sbx ls` to see what exists and remove those by name.
 ## Presenter checklist for next time
 
 - Rehearse once, end to end.
-- Start the lab at least 15 minutes early.
+- Start the lab at least 20 minutes early: about 3 minutes 30 seconds for the lab to start, about 10 minutes of preparation, and about 10 minutes for the first VS Code sandbox start (launch it early so it runs while you prepare).
 - Don't put credentials in the lab's environment settings.
 
 Select **Finish** to end the lab.

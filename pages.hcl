@@ -1,15 +1,15 @@
-resource "page" "intro" {
-  title = "Opening: why agents need a safe place to work"
-  file  = "instructions/01-intro.md"
-}
-
 resource "page" "prepare" {
   title = "Get ready (before the customer joins)"
-  file  = "instructions/02-prepare.md"
+  file  = "instructions/01-prepare.md"
 
   activities = {
     flags_enabled = resource.task.flags_enabled
   }
+}
+
+resource "page" "intro" {
+  title = "Opening: why agents need a safe place to work"
+  file  = "instructions/02-intro.md"
 }
 
 resource "page" "claude_workflow" {

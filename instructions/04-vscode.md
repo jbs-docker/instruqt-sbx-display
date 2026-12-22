@@ -28,6 +28,7 @@ What the command says, in plain terms:
 | `--kit docker.io/sbx/vscode:latest` | Add VS Code to the sandbox |
 | `--name vscode-demo` | Give it a name |
 | `.` | The folder to share |
+
 Say:
 > **Important:** the display option can only be chosen when a sandbox is created. It can't be added to a running one.
 
@@ -44,6 +45,7 @@ Scroll through it and point at four things:
 | `lifecycle`, `install` | "This is the installation step. It adds VS Code from Microsoft's official package repository. That's what we're waiting for." |
 | `lifecycle`, `startup` | "And this opens the project in VS Code when the sandbox starts, running as an ordinary user, not as an administrator." |
 | `agent-context` | "It even tells an AI agent how the editor is set up, so an agent working in the same sandbox knows what's there." |
+
 Say:
 > Think about what that means at scale. A new developer joins. They don't spend a day installing tools. They start a sandbox with the right tools already defined. Every developer gets the same setup, and it's the one you approved.
 

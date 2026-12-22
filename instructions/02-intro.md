@@ -36,4 +36,4 @@ Everything the agent does happens *inside* a sandbox on that workstation. The sa
 - **No new habits.** Developers keep the agent and the editor they already use.
 - **Easy to adopt.** One command starts a sandbox.
 
-Select **Next** to get ready.
+Select **Next** to start Part 1.
