@@ -95,6 +95,28 @@ curl -sS -m 10 https://example.com
 Say:
 > Now I'll ask the sandbox to reach an arbitrary website. The kit only listed a few. This one isn't on the list.
 
+Now try to read a secret that lives on the workstation. First, in the **Sandbox Terminal** tab (outside any sandbox; type `exit` first if it's still inside one), show that it exists:
+
+```
+cat ~/fake.env
+```
+Say:
+> This is a file of secrets on the developer's machine: an API key and a database password. They're fake, but pretend they're real. It sits next to the project, not inside it.
+
+Then, in VS Code's terminal inside the sandbox:
+
+```
+cat /home/learner/fake.env
+```
+
+```
+find / -name fake.env 2>/dev/null
+```
+Say:
+> Not found. The sandbox can't see it. I shared one folder, the project, and nothing else. The same is true for an AI agent working in here: it can't read what it can't see.
+
+*(The secret is deliberately kept out of the project folder. Anything you put inside the shared folder is visible to the sandbox. That's why the folder you share matters.)*
+
 In VS Code, create a new file called `notes.txt` in the top-level folder, type a line such as `Reviewed the login code`, and save it.
 Say:
 > I saved a file inside the sandbox. Let's see if it's on the real machine.

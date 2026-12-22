@@ -50,8 +50,10 @@ sbx settings set feature.sandbox-display true
 Part 2 opens a real codebase in VS Code, [OWASP Juice Shop](https://github.com/juice-shop/juice-shop). It's cloned into `~/juice-shop` automatically when the lab starts. Confirm:
 
 ```
-ls ~/juice-shop | head
+ls ~/juice-shop | head; ls -l ~/fake.env
 ```
+
+`~/fake.env` is a file of fake secrets, created at lab start for the isolation demo in Part 2. It's outside the project folder on purpose.
 
 If the folder is missing (for example, the lab VM couldn't reach GitHub at boot), clone it yourself:
 
